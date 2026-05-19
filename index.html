@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Roguelike Arena - 試作版 0.01</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 版本標籤 -->
+    <div class="version-badge">試作 v0.01</div>
+
+    <!-- 主遊戲容器 -->
+    <div class="game-container">
+        <!-- Canvas 遊戲畫布 -->
+        <canvas id="gameCanvas"></canvas>
+
+        <!-- 旋轉提示遮罩（直式時顯示） -->
+        <div class="orientation-overlay" id="orientationOverlay">
+            <div class="overlay-content">
+                <div class="rotate-icon">📱</div>
+                <h1>請旋轉手機為橫向</h1>
+                <p>此遊戲需要橫向（Landscape）模式才能正常遊玩</p>
+            </div>
+        </div>
+
+        <!-- 遊戲 UI 層 -->
+        <div class="game-ui">
+            <!-- 頂部統計資訊 -->
+            <div class="stats-panel">
+                <div class="stat-item">
+                    <span class="stat-label">時間</span>
+                    <span class="stat-value" id="timeCounter">0:00</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">波次</span>
+                    <span class="stat-value" id="waveCounter">1</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">難度</span>
+                    <span class="stat-value difficulty-text" id="difficultyCounter">100%</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">等級</span>
+                    <span class="stat-value" id="levelCounter">1</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">經驗值</span>
+                    <span class="stat-value" id="expCounter">0/0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">敵人數</span>
+                    <span class="stat-value" id="enemyCount">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">擊殺</span>
+                    <span class="stat-value" id="killCount">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">生命值</span>
+                    <span class="stat-value health-text" id="healthText">3/3</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">FPS</span>
+                    <span class="stat-value" id="fpsCounter">60</span>
+                </div>
+            </div>
+
+            <!-- 遊戲狀態指示 -->
+            <div class="game-status" id="gameStatus"></div>
+
+            <!-- 虛擬搖桿（左下角） -->
+            <div class="joystick-container" id="joystickContainer">
+                <div class="joystick-background">
+                    <div class="joystick-ring"></div>
+                </div>
+                <div class="joystick-thumb" id="joystickThumb"></div>
+            </div>
+
+            <!-- 遊戲說明提示（開始時） -->
+            <div class="tutorial-hint" id="tutorialHint">
+                <p>使用左邊搖桿控制移動</p>
+                <p>自動瞄準射擊敵人</p>
+                <p>避免碰撞敵人</p>
+            </div>
+        </div>
+
+        <!-- 升級天賦選擇彈窗 -->
+        <div class="upgrade-modal" id="upgradeModal">
+            <div class="upgrade-overlay"></div>
+            <div class="upgrade-content">
+                <div class="upgrade-header">
+                    <h1>升級！</h1>
+                    <div class="level-badge" id="levelBadge">Lv. 1</div>
+                </div>
+                
+                <p class="upgrade-subtitle">選擇一個天賦來強化你的能力</p>
+                
+                <div class="talents-container" id="talentsContainer">
+                    <!-- 動態生成三個天賦按鈕 -->
+                </div>
+                
+                <div class="upgrade-progress">
+                    <div class="progress-label">
+                        <span>經驗值進度</span>
+                        <span id="progressText">0/0</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 遊戲結束畫面 -->
+        <div class="game-over-screen" id="gameOverScreen">
+            <div class="game-over-content">
+                <h1>遊戲結束</h1>
+                <div class="final-stats">
+                    <div class="stat-row">
+                        <span>存活時間</span>
+                        <span id="finalTime">0.0s</span>
+                    </div>
+                    <div class="stat-row">
+                        <span>敵人擊殺</span>
+                        <span id="finalKills">0</span>
+                    </div>
+                    <div class="stat-row">
+                        <span>達成等級</span>
+                        <span id="finalLevel">1</span>
+                    </div>
+                    <div class="stat-row highlight">
+                        <span>最終分數</span>
+                        <span id="finalScore">0</span>
+                    </div>
+                </div>
+                <button class="restart-button" id="restartButton">重新開始</button>
+            </div>
+        </div>
+    </body>
+
+    <!-- 遊戲指令碼 -->
+    <script src="game.js"></script>
+</html>
